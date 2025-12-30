@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Divya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+  color: white;
+}
+
+/* 🔐 Password Screen */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #1a1a2e, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.lock-box {
+  text-align: center;
+  background: rgba(255,255,255,0.08);
+  padding: 40px;
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  width: 90%;
+  max-width: 380px;
+}
+
+.lock-box h1 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 15px;
+}
+
+.lock-box p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  margin-bottom: 20px;
+}
+
+.lock-box input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  text-align: center;
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+.lock-box button {
+  background: white;
+  color: black;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.error {
+  margin-top: 10px;
+  color: #ff9a9a;
+  font-size: 0.85rem;
+  display: none;
+}
+
+/* 🌙 Slider */
+.slider {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: none;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  filter: brightness(0.6);
+}
+
+/* 💌 Text Overlay */
+.text-box {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  max-width: 900px;
+  background: rgba(0,0,0,0.45);
+  padding: 30px;
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+}
+
+.text-box h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.text-box p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* 📱 Mobile */
+@media (max-width: 600px) {
+  .text-box h1 { font-size: 1.5rem; }
+  .text-box p { font-size: 0.95rem; }
+}
+</style>
+</head>
+
+<body>
+    <audio id="bg-music" autoplay loop>
+  <source src="music.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔐 PASSWORD SCREEN -->
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-box">
+    <h1>For You ❤️</h1>
+    <p>The date that changed everything for us.</p>
+    <input type="password" id="passwordInput" placeholder="Password">
+    <button onclick="unlock()">Unlock</button>
+    <div class="error" id="error">That’s not it… try again 💔</div>
+  </div>
+</div>
+
+<!-- 🌙 SLIDER -->
+<div class="slider" id="slider">
+
+  <!-- 🌸 SLIDE 1 -->
+  <div class="slide active">
+    <img src="img1.jpg.jpeg">
+    <div class="text-box">
+      <h1>Happy Birthday, Divya ❤️</h1>
+      <p>
+ Hey.. Sweet Heart ❤️..
+
+ First of all..
+U're Gorgeous ..
+Magical
+
+Whenever I look at u 
+One thought alwys comes in my mind ..
+
+Riddhish this is ur best decision of ur life to love such an amazing girl ❤️..
+
+U're my everything....
+All my heart wants us u..
+All my eyes wants to see is u..
+All my brain wants to think it's u...
+All my tongue wants to taste it's u ..
+All my skin wants to feel it's u ..
+
+
+Thank you for coming into my life and loving me and taking care of me .. in such a way i alwys wanted and dreamt of !!
+        <!-- ✍️ WRITE YOUR PARAGRAPH HERE -->
+        
+      </p>
+    </div>
+  </div>
+
+  <!-- 🌸 SLIDE 2 -->
+  <div class="slide">
+    <img src="img2.jpg.jpeg">
+    <div class="text-box">
+      <h1>My Heart</h1>
+      <p>
+      There’s something about your smile that makes everything slow down for me. It’s not just beautiful it makes me feels safe, it's like a quiet place I alwys want to stay in. 
+
+Every time you smile, it reminds me of my whole world.
+        
+
+      </p>
+    </div>
+  </div>
+
+  <!-- 🌸 SLIDE 3 -->
+  <div class="slide">
+    <img src="img3.jpg.jpeg">
+    <div class="text-box">
+      <h1>Always You</h1>
+      <p>
+        The way your expressions are and the way it changes ahhhhhhh
+ when you’re happy, shy or even crying 
+
+ I notice all of it. 
+Every moment of that time
+ 
+You are just so effortlessly beautiful 
+Which makes you even more  amazing  and admirable to me.
+      </p>
+    </div>
+  </div>
+
+  <!-- 🌸 FINAL SLIDE -->
+  <div class="slide">
+    <img src="img4.jpg.jpeg">
+    <div class="text-box">
+      <h1>Forever</h1>
+      <p>
+        Love, to me, is you.
+It’s forever you every day,every second...
+
+I am missing you..
+ Rn while.writimg it ..
+
+
+It’s the way my heart feels calm just knowing you exist.
+
+
+No matter how far apart we are physically....
+
+my love for you alwys increasing , and forever increasing.
+
+
+We are alwys gonna be together..
+
+Forever 
+
+And we will.marry and have a lovely life ..fr all.our.janams
+.
+I love you forever 
+U're mine smjii !!
+
+Take care of yourself ❤️ 
+God bless u
+
+It's your birthday and I'm the most happiest one..
+U're my whole world..
+
+
+I'll.keep u secured and safe and alwys happy.
+
+My wifey 
+My best friend 
+My complete world ❤️..
+Muaaah. 💋
+        <br><br>
+        — Kishu ❤️
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- 🎶 Optional Music -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* 🔐 CHANGE YOUR PASSWORD HERE */
+const PASSWORD = "26062025"; // ← change this
+
+function unlock() {
+  const input = document.getElementById("passwordInput").value;
+  if (input === PASSWORD) {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("slider").style.display = "block";
+  } else {
+    document.getElementById("error").style.display = "block";
+  }
+}
+
+/* 🌙 SLIDES */
+let slides = document.querySelectorAll('.slide');
+let index = 0;
+
+function nextSlide() {
+  slides[index].classList.remove('active');
+  index = (index + 1) % slides.length;
+  slides[index].classList.add('active');
+}
+
+document.body.addEventListener('click', () => {
+  nextSlide();
+});
+</script>
+
+</body>
+</html>

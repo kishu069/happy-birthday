@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 21st Birthday 🎂</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #4b1c71, #0a0014);
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  overflow: hidden;
+}
+
+/* 🎈 Balloons */
+.balloon {
+  position: absolute;
+  bottom: -120px;
+  width: 46px;
+  height: 60px;
+  border-radius: 50%;
+  animation: float 14s linear infinite;
+  opacity: 0.85;
+  z-index: 0;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  width: 2px;
+  height: 32px;
+  background: rgba(255,255,255,0.6);
+}
+
+@keyframes float {
+  to { transform: translateY(-120vh); }
+}
+
+/* 🧱 Layout */
+.page {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 📝 Header */
+.header {
+  margin-top: 50px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 1.05rem;
+  opacity: 0.85;
+}
+
+/* 🎂 Cake Section */
+.cake-section {
+  margin-top: 120px; /* 🔥 KEY FIX */
+  position: relative;
+}
+
+/* 🎂 Cake */
+.cake {
+  position: relative;
+  width: 380px;
+  height: 210px;
+  background: linear-gradient(#ff9aa2, #fecfef);
+  border-radius: 22px;
+}
+
+.cake::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(#ffd1dc, #ffb6c1);
+  border-radius: 22px 22px 0 0;
+}
+
+/* 🕯️ Candles */
+.candles {
+  position: absolute;
+  top: -95px;
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.candle {
+  width: 10px;
+  height: 60px;
+  background: white;
+  border-radius: 4px;
+  position: relative;
+}
+
+.flame {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 20px;
+  background: orange;
+  border-radius: 50%;
+  animation: flicker 0.25s infinite alternate;
+}
+
+@keyframes flicker {
+  to { transform: translateX(-50%) scale(1.3); }
+}
+/* 🍰 Frosting Drip */
+.drip {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: radial-gradient(circle at 10% 0, #fff 12px, transparent 13px),
+              radial-gradient(circle at 30% 0, #fff 10px, transparent 11px),
+              radial-gradient(circle at 50% 0, #fff 14px, transparent 15px),
+              radial-gradient(circle at 70% 0, #fff 11px, transparent 12px),
+              radial-gradient(circle at 90% 0, #fff 13px, transparent 14px);
+  background-repeat: repeat-x;
+}
+
+/* ✨ Sprinkles */
+.sprinkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+/* 💖 Cake Text */
+.cake-text {
+  position: absolute;
+  bottom: 25px;
+  width: 100%;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+/* 💨 Smoke */
+.smoke {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: rgba(220,220,220,0.7);
+  border-radius: 50%;
+  animation: smoke 3s ease-out forwards;
+}
+
+@keyframes smoke {
+  to { opacity: 0; transform: translateY(-60px) scale(2); }
+}
+
+.hidden { display: none; }
+
+.message {
+  margin-top: 40px;
+  font-size: 1.3rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎈 Balloons -->
+<script>
+for (let i = 0; i < 12; i++) {
+  const b = document.createElement("div");
+  b.className = "balloon";
+  b.style.left = Math.random() * 100 + "vw";
+  b.style.background = `hsl(${Math.random()*360},70%,65%)`;
+  b.style.animationDuration = (10 + Math.random()*6) + "s";
+  document.body.appendChild(b);
+}
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <h1>Happy 21st Birthday, Wifey❤️</h1>
+    <p>Make a wish… and gently blow the candles 💨</p>
+  </div>
+
+  <div class="cake-section">
+   <div class="cake" id="cake">
+  <div class="candles" id="candles"></div>
+
+  <!-- Frosting Drip -->
+  <div class="drip"></div>
+
+  <!-- Cake Name -->
+  <div class="cake-text">Divya 💖</div>
+</div>
+  </div>
+
+  <div class="message hidden" id="msg">💖 I made a wish for you too 💖</div>
+
+</div>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const candlesBox = document.getElementById("candles");
+const msg = document.getElementById("msg");
+let blown = false;
+
+/* 21 candles */
+for (let i = 0; i < 21; i++) {
+  const c = document.createElement("div");
+  c.className = "candle";
+  const f = document.createElement("div");
+  f.className = "flame";
+  c.appendChild(f);
+  candlesBox.appendChild(c);
+}
+
+/* Blow logic */
+function blowOut() {
+  if (blown) return;
+  blown = true;
+
+  document.querySelectorAll(".flame").forEach(f => {
+    f.style.display = "none";
+    for (let i = 0; i < 2; i++) {
+      const s = document.createElement("div");
+      s.className = "smoke";
+      f.parentElement.appendChild(s);
+      setTimeout(() => s.remove(), 3000);
+    }
+  });
+
+  msg.classList.remove("hidden");
+
+  setTimeout(() => {
+    window.location.href = "index.html";
+  }, 6500);
+}
+
+/* 🎤 Mic detection */
+navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+  const ctx = new AudioContext();
+  const mic = ctx.createMediaStreamSource(stream);
+  const analyser = ctx.createAnalyser();
+  mic.connect(analyser);
+  analyser.fftSize = 256;
+  const data = new Uint8Array(analyser.frequencyBinCount);
+
+  function listen() {
+    analyser.getByteFrequencyData(data);
+    let volume = data.reduce((a,b)=>a+b)/data.length;
+    if (volume > 70) blowOut();
+    requestAnimationFrame(listen);
+  }
+  listen();
+});
+</script>
+
+</body>
+</html>
